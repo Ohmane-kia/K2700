@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="عثمان كيا - متخصصون في إصلاح وصيانة KIA K2700 & HYUNDAI H100 بين سيتي 200 وعين البيضاء. اتصل: 0553393001">
+<meta property="og:title" content="OTHMAN KIA - Truck Service & Repair">
+<meta property="og:description" content="متخصصون في إصلاح وصيانة KIA K2700 & HYUNDAI H100">
+<meta property="og:type" content="website">
+<title>OTHMAN KIA - Truck Service & Repair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8972A;
+    --gold-light: #E8B84B;
+    --gold-dark: #9A6E1A;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #181818;
+    --dark3: #1E1E1E;
+    --gray: #2A2A2A;
+    --text: #E0E0E0;
+    --text-muted: #888;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,151,42,0.2);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    transition: all 0.3s;
+  }
+
+  .navbar.scrolled {
+    background: rgba(10,10,10,0.99);
+    height: 60px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-logo-text .brand { font-family: 'Oswald', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); letter-spacing: 2px; }
+  .nav-logo-text .sub { font-size: 0.6rem; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .nav-phone:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(200,151,42,0.4); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+  .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); transition: all 0.3s; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A0A0A 0%, #111111 50%, #0D0D0D 100%);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 70px;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(200,151,42,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(200,151,42,0.05) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,151,42,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,151,42,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200,151,42,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-left { }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,151,42,0.1);
+    border: 1px solid rgba(200,151,42,0.3);
+    color: var(--gold);
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.0;
+    color: var(--white);
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+
+  .hero-title span { color: var(--gold); }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .hero-models {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: var(--gold-light);
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+
+  .hero-features {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .hero-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .hero-feature-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(200,151,42,0.1);
+    border: 1px solid rgba(200,151,42,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+  }
+
+  .hero-feature-text { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black);
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(200,151,42,0.4);
+  }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(37,211,102,0.1);
+    border: 1px solid rgba(37,211,102,0.4);
+    color: #25D166;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-whatsapp:hover {
+    background: rgba(37,211,102,0.2);
+    transform: translateY(-2px);
+  }
+
+  .btn-map {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(200,151,42,0.1);
+    border: 1px solid rgba(200,151,42,0.3);
+    color: var(--gold);
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-map:hover {
+    background: rgba(200,151,42,0.2);
+    transform: translateY(-2px);
+  }
+
+  /* Hero Right - Visual */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .hero-logo-big {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-logo-big svg { width: 180px; height: 180px; }
+
+  .hero-truck-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .truck-card {
+    background: var(--dark2);
+    border: 1px solid rgba(200,151,42,0.2);
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .truck-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(200,151,42,0.15);
+  }
+
+  .truck-card svg { width: 80px; height: 50px; margin-bottom: 10px; }
+  .truck-card-name { font-family: 'Oswald', sans-serif; font-size: 0.95rem; color: var(--gold); letter-spacing: 1px; font-weight: 600; }
+
+  /* ===== SECTION COMMON ===== */
+  .section {
+    padding: 80px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    padding: 80px 0;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    color: var(--white);
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+  }
+
+  /* ===== FEATURES STRIP ===== */
+  .features-strip {
+    background: var(--dark2);
+    border-top: 1px solid rgba(200,151,42,0.15);
+    border-bottom: 1px solid rgba(200,151,42,0.15);
+    padding: 50px 40px;
+  }
+
+  .features-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  .feature-item {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(200,151,42,0.04);
+    border: 1px solid rgba(200,151,42,0.1);
+    border-radius: 6px;
+    transition: all 0.3s;
+  }
+
+  .feature-item:hover {
+    border-color: rgba(200,151,42,0.4);
+    background: rgba(200,151,42,0.08);
+    transform: translateY(-4px);
+  }
+
+  .feature-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(200,151,42,0.2), rgba(200,151,42,0.05));
+    border: 1px solid rgba(200,151,42,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    color: var(--gold);
+  }
+
+  .feature-title { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .feature-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ===== SERVICES ===== */
+  .services-bg {
+    background: linear-gradient(180deg, var(--black) 0%, var(--dark2) 50%, var(--black) 100%);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--dark3);
+    border: 1px solid rgba(200,151,42,0.15);
+    border-radius: 8px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transition: transform 0.35s;
+    transform-origin: right;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); transform-origin: left; }
+
+  .service-card:hover {
+    border-color: rgba(200,151,42,0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(200,151,42,0.12);
+  }
+
+  .service-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, rgba(200,151,42,0.15), rgba(200,151,42,0.03));
+    border: 1px solid rgba(200,151,42,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--gold);
+    transition: all 0.35s;
+  }
+
+  .service-card:hover .service-icon {
+    background: rgba(200,151,42,0.2);
+    border-color: var(--gold);
+  }
+
+  .service-img {
+    width: 100%;
+    height: 120px;
+    background: var(--dark2);
+    border-radius: 6px;
+    margin-top: 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-name { font-weight: 700; font-size: 0.95rem; color: var(--white); }
+
+  /* ===== GALLERY ===== */
+  .gallery-bg { background: var(--dark2); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 12px;
+  }
+
+  .gallery-item {
+    background: var(--dark3);
+    border: 1px solid rgba(200,151,42,0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+
+  .gallery-item:hover {
+    border-color: var(--gold);
+    transform: scale(1.02);
+    z-index: 2;
+  }
+
+  .gallery-item-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(200,151,42,0.3);
+    background: linear-gradient(135deg, var(--dark3), var(--dark2));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-label { font-size: 0.8rem; color: var(--gold); font-weight: 700; }
+
+  /* Gallery pattern fills */
+  .gallery-pattern {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== STATS ===== */
+  .stats-section {
+    background: linear-gradient(135deg, #0D0B06, #121008, #0A0A0A);
+    border-top: 1px solid rgba(200,151,42,0.2);
+    border-bottom: 1px solid rgba(200,151,42,0.2);
+    padding: 60px 40px;
+  }
+
+  .stats-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+
+  .stat-item { padding: 20px; }
+  .stat-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+
+  /* ===== CONTACT ===== */
+  .contact-section {
+    background: var(--black);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info-card {
+    background: var(--dark2);
+    border: 1px solid rgba(200,151,42,0.2);
+    border-radius: 8px;
+    padding: 40px;
+  }
+
+  .contact-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 32px;
+    font-weight: 700;
+  }
+
+  .contact-title span { color: var(--gold); }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(200,151,42,0.1);
+  }
+
+  .contact-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .contact-item-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(200,151,42,0.1);
+    border: 1px solid rgba(200,151,42,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .contact-item-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .contact-item-value { font-size: 1rem; color: var(--white); font-weight: 700; }
+  .contact-item-value a { color: var(--gold); text-decoration: none; }
+
+  .contact-cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .map-container {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(200,151,42,0.2);
+    height: 350px;
+    background: var(--dark2);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map-placeholder {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: linear-gradient(135deg, var(--dark2), var(--dark3));
+  }
+
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black);
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .map-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,151,42,0.4); }
+
+  /* ===== SIDEBAR LEFT (Sidebar Layout) ===== */
+  .sidebar-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    background: var(--dark2);
+    border-left: 1px solid rgba(200,151,42,0.15);
+    padding: 30px 20px;
+    position: sticky;
+    top: 70px;
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: #050505;
+    border-top: 1px solid rgba(200,151,42,0.2);
+    padding: 50px 40px 24px;
+  }
+
+  .footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .brand-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .footer-brand .brand-sub { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 2px; margin-bottom: 16px; }
+  .footer-brand p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; }
+
+  .footer-col-title { font-size: 0.8rem; color: var(--gold); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ===== FLOATING WHATSAPP ===== */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 999;
+  }
+
+  .whatsapp-float a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D166;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 20px rgba(37,209,102,0.4);
+    transition: all 0.3s;
+  }
+
+  .whatsapp-float a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 30px rgba(37,209,102,0.6);
+  }
+
+  .whatsapp-pulse {
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 4px 20px rgba(37,209,102,0.4); }
+    50% { box-shadow: 0 4px 30px rgba(37,209,102,0.7); }
+    100% { box-shadow: 0 4px 20px rgba(37,209,102,0.4); }
+  }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 1024px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-right { display: none; }
+    .hero-buttons { justify-content: center; }
+    .hero-features { justify-content: center; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+  }
+
+  @media (max-width: 768px) {
+    .navbar { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-phone { display: none; }
+    .section { padding: 60px 20px; }
+    .features-strip { padding: 40px 20px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:first-child { grid-column: span 1; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer { padding: 40px 20px 20px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .whatsapp-float { bottom: 20px; left: 20px; }
+    .hero-badge { font-size: 0.65rem; }
+  }
+
+  /* ===== MOBILE NAV ===== */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(10,10,10,0.98);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(200,151,42,0.2);
+    padding: 20px;
+    z-index: 999;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 600; padding: 12px 0; border-bottom: 1px solid rgba(200,151,42,0.1); }
+  .mobile-nav a:last-child { border-bottom: none; }
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    max-width: 90vw;
+    max-height: 90vh;
+    background: var(--dark2);
+    border: 1px solid rgba(200,151,42,0.3);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 36px; height: 36px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(200,151,42,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--gold);
+    font-size: 1.2rem;
+    z-index: 10;
+  }
+  .lightbox-content {
+    width: 600px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+  }
+
+  /* Gold divider */
+  .gold-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 44 44" fill="none">
+      <path d="M22 2L38 12V32L22 42L6 32V12L22 2Z" fill="none" stroke="#C8972A" stroke-width="1.5"/>
+      <path d="M22 6L34 14V30L22 38L10 30V14L22 6Z" fill="rgba(200,151,42,0.08)"/>
+      <circle cx="22" cy="20" r="6" fill="none" stroke="#C8972A" stroke-width="1.5"/>
+      <path d="M15 26C15 26 17 20 22 20C27 20 29 26 29 26" stroke="#C8972A" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="12" y1="20" x2="16" y2="20" stroke="#C8972A" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="28" y1="20" x2="32" y2="20" stroke="#C8972A" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-logo-text">
+      <div class="brand">OTHMAN KIA</div>
+      <div class="sub">Truck Service & Repair</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#hero">الرئيسية</a></li>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#gallery">معرض الصور</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#contact">اتصل بنا</a></li>
+  </ul>
+
+  <a href="tel:0553393001" class="nav-phone">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+    </svg>
+    0553393001
+  </a>
+
+  <div class="hamburger" onclick="toggleMobileNav()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#hero" onclick="toggleMobileNav()">الرئيسية</a>
+  <a href="#services" onclick="toggleMobileNav()">الخدمات</a>
+  <a href="#gallery" onclick="toggleMobileNav()">معرض الصور</a>
+  <a href="#about" onclick="toggleMobileNav()">من نحن</a>
+  <a href="#contact" onclick="toggleMobileNav()">اتصل بنا</a>
+  <a href="tel:0553393001" style="color:#C8972A;">📞 0553393001</a>
+  <a href="https://wa.me/213553393001" style="color:#25D166;">💬 واتساب</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        متخصصون منذ أكثر من 10 سنوات
+      </div>
+      <h1 class="hero-title">OTHMAN<br><span>KIA</span></h1>
+      <p class="hero-subtitle">متخصصون في إصلاح وصيانة</p>
+      <p class="hero-models">KIA K2700 & HYUNDAI H100</p>
+
+      <div class="hero-features">
+        <div class="hero-feature">
+          <div class="hero-feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <span class="hero-feature-text">جودة عالية</span>
+        </div>
+        <div class="hero-feature">
+          <div class="hero-feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+            </svg>
+          </div>
+          <span class="hero-feature-text">قطع غيار أصلية</span>
+        </div>
+        <div class="hero-feature">
+          <div class="hero-feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>
+            </svg>
+          </div>
+          <span class="hero-feature-text">خدمة سريعة</span>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="tel:0553393001" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          اتصل الآن
+        </a>
+        <a href="https://wa.me/213553393001" class="btn-whatsapp" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          واتساب
+        </a>
+        <a href="https://maps.app.goo.gl/r8jacVAkFkHwcyFS6" class="btn-map" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          الموقع على الخريطة
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- Big Logo SVG -->
+      <div class="hero-logo-big">
+        <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#E8B84B"/>
+              <stop offset="100%" style="stop-color:#9A6E1A"/>
+            </linearGradient>
+          </defs>
+          <!-- Hexagon shield -->
+          <path d="M100 10L178 55V145L100 190L22 145V55L100 10Z" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+          <path d="M100 20L170 61V139L100 180L30 139V61L100 20Z" fill="rgba(200,151,42,0.06)"/>
+          <!-- Gear -->
+          <circle cx="100" cy="90" r="25" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+          <circle cx="100" cy="90" r="12" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+          <path d="M100 60V68M100 112V120M70 90H78M122 90H130M77.6 67.6L83.3 73.3M116.7 106.7L122.4 112.4M77.6 112.4L83.3 106.7M116.7 73.3L122.4 67.6" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Wrench -->
+          <path d="M80 140C75 135 75 125 80 120L90 110L110 130L100 140C95 145 85 145 80 140Z" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+          <line x1="90" y1="110" x2="130" y2="70" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Truck silhouette top -->
+          <rect x="55" y="42" width="40" height="18" rx="2" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <rect x="95" y="46" width="25" height="14" rx="2" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <circle cx="65" cy="60" r="4" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <circle cx="110" cy="60" r="4" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <!-- Stars -->
+          <circle cx="40" cy="80" r="2" fill="#C8972A" opacity="0.5"/>
+          <circle cx="160" cy="100" r="2" fill="#C8972A" opacity="0.5"/>
+          <circle cx="35" cy="120" r="1.5" fill="#C8972A" opacity="0.4"/>
+        </svg>
+      </div>
+
+      <div class="hero-truck-cards">
+        <div class="truck-card">
+          <svg viewBox="0 0 80 50" fill="none">
+            <rect x="5" y="18" width="50" height="22" rx="3" fill="rgba(200,151,42,0.1)" stroke="#C8972A" stroke-width="1.5"/>
+            <rect x="55" y="22" width="20" height="18" rx="2" fill="rgba(200,151,42,0.1)" stroke="#C8972A" stroke-width="1.5"/>
+            <rect x="56" y="24" width="10" height="10" rx="1" fill="rgba(200,151,42,0.2)"/>
+            <circle cx="18" cy="42" r="5" fill="none" stroke="#C8972A" stroke-width="2"/>
+            <circle cx="18" cy="42" r="2" fill="#C8972A"/>
+            <circle cx="55" cy="42" r="5" fill="none" stroke="#C8972A" stroke-width="2"/>
+            <circle cx="55" cy="42" r="2" fill="#C8972A"/>
+            <rect x="5" y="28" width="15" height="8" rx="1" fill="rgba(200,151,42,0.3)" stroke="#C8972A" stroke-width="1"/>
+          </svg>
+          <div class="truck-card-name">KIA K2700</div>
+        </div>
+        <div class="truck-card">
+          <svg viewBox="0 0 80 50" fill="none">
+            <rect x="5" y="18" width="45" height="22" rx="3" fill="rgba(200,151,42,0.1)" stroke="#C8972A" stroke-width="1.5"/>
+            <path d="M50 22 L70 22 L70 40 L50 40 Z" fill="rgba(200,151,42,0.1)" stroke="#C8972A" stroke-width="1.5"/>
+            <rect x="51" y="24" width="12" height="10" rx="1" fill="rgba(200,151,42,0.2)"/>
+            <circle cx="18" cy="42" r="5" fill="none" stroke="#C8972A" stroke-width="2"/>
+            <circle cx="18" cy="42" r="2" fill="#C8972A"/>
+            <circle cx="55" cy="42" r="5" fill="none" stroke="#C8972A" stroke-width="2"/>
+            <circle cx="55" cy="42" r="2" fill="#C8972A"/>
+          </svg>
+          <div class="truck-card-name">HYUNDAI H100</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <div class="feature-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h3 class="feature-title">خبرة طويلة في المجال</h3>
+      <p class="feature-desc">فريق متخصص ذو خبرة عالية في KIA وHYUNDAI</p>
+    </div>
+    <div class="feature-item reveal reveal-delay-1">
+      <div class="feature-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+        </svg>
+      </div>
+      <h3 class="feature-title">أحدث المعدات</h3>
+      <p class="feature-desc">أجهزة حديثة للتشخيص الإلكتروني الدقيق</p>
+    </div>
+    <div class="feature-item reveal reveal-delay-2">
+      <div class="feature-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+      </div>
+      <h3 class="feature-title">قطع غيار أصلية</h3>
+      <p class="feature-desc">نوفر قطع الغيار الأصلية بأفضل الأسعار</p>
+    </div>
+    <div class="feature-item reveal reveal-delay-3">
+      <div class="feature-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>
+        </svg>
+      </div>
+      <h3 class="feature-title">خدمة سريعة</h3>
+      <p class="feature-desc">أسرع خدمة بأعلى جودة — من 7 صباحاً حتى 9 مساءً</p>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="section-header">
+    <p class="section-eyebrow">ما نقدمه</p>
+    <h2 class="section-title">خدماتنا</h2>
+  </div>
+  <div class="gold-divider"></div>
+
+  <div class="services-grid">
+    <!-- Service 1 -->
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+        </svg>
+      </div>
+      <h3 class="service-name">إصلاح المحركات</h3>
+      <div class="service-img">
+        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+          <rect x="10" y="10" width="60" height="40" rx="4" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.3)" stroke-width="1"/>
+          <circle cx="25" cy="30" r="10" fill="none" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <circle cx="25" cy="30" r="5" fill="rgba(200,151,42,0.15)" stroke="rgba(200,151,42,0.4)" stroke-width="1"/>
+          <circle cx="55" cy="30" r="10" fill="none" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <circle cx="55" cy="30" r="5" fill="rgba(200,151,42,0.15)" stroke="rgba(200,151,42,0.4)" stroke-width="1"/>
+          <line x1="35" y1="30" x2="45" y2="30" stroke="rgba(200,151,42,0.4)" stroke-width="3" stroke-linecap="round"/>
+          <rect x="20" y="15" width="12" height="8" rx="2" fill="rgba(200,151,42,0.2)"/>
+          <rect x="48" y="15" width="12" height="8" rx="2" fill="rgba(200,151,42,0.2)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+        </svg>
+      </div>
+      <h3 class="service-name">إصلاح علب السرعة</h3>
+      <div class="service-img">
+        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+          <rect x="15" y="15" width="50" height="30" rx="3" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.3)" stroke-width="1"/>
+          <circle cx="25" cy="25" r="5" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <circle cx="40" cy="25" r="5" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <circle cx="55" cy="25" r="5" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <circle cx="25" cy="38" r="5" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <circle cx="40" cy="38" r="5" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <circle cx="55" cy="38" r="5" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <h3 class="service-name">كهرباء الشاحنات</h3>
+      <div class="service-img">
+        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+          <rect x="20" y="20" width="40" height="20" rx="3" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <rect x="12" y="25" width="8" height="10" rx="2" fill="rgba(200,151,42,0.3)" stroke="rgba(200,151,42,0.5)" stroke-width="1"/>
+          <rect x="60" y="25" width="8" height="10" rx="2" fill="rgba(200,151,42,0.3)" stroke="rgba(200,151,42,0.5)" stroke-width="1"/>
+          <path d="M40 30 L36 24 L38 24 L35 36 L39 36 L36 44" stroke="#C8972A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="28" y1="20" x2="28" y2="12" stroke="rgba(200,151,42,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2,2"/>
+          <line x1="52" y1="20" x2="52" y2="12" stroke="rgba(200,151,42,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2,2"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Service 4 -->
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+          <path d="M7 8h.01M12 8h.01M17 8h.01"/>
+        </svg>
+      </div>
+      <h3 class="service-name">التشخيص الإلكتروني</h3>
+      <div class="service-img">
+        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+          <rect x="10" y="10" width="60" height="35" rx="3" fill="rgba(200,151,42,0.06)" stroke="rgba(200,151,42,0.3)" stroke-width="1"/>
+          <rect x="15" y="15" width="50" height="25" rx="2" fill="rgba(200,151,42,0.04)"/>
+          <polyline points="20,32 28,20 36,28 44,18 52,25 60,15" stroke="#C8972A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="36" cy="28" r="2" fill="#C8972A"/>
+          <line x1="30" y1="45" x2="50" y2="45" stroke="rgba(200,151,42,0.4)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Service 5 -->
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+      </div>
+      <h3 class="service-name">الصيانة الدورية</h3>
+      <div class="service-img">
+        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+          <path d="M40 10 L55 20 L55 40 L40 50 L25 40 L25 20 Z" fill="rgba(200,151,42,0.06)" stroke="rgba(200,151,42,0.3)" stroke-width="1"/>
+          <circle cx="40" cy="30" r="12" fill="none" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <circle cx="40" cy="30" r="5" fill="rgba(200,151,42,0.15)" stroke="rgba(200,151,42,0.4)" stroke-width="1"/>
+          <path d="M40 18V22M40 38V42M28 30H32M48 30H52" stroke="rgba(200,151,42,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M32 22L35 25M45 35L48 38M32 38L35 35M45 25L48 22" stroke="rgba(200,151,42,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Service 6 -->
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+        </svg>
+      </div>
+      <h3 class="service-name">خدمة K2700</h3>
+      <div class="service-img">
+        <svg viewBox="0 0 80 50" fill="none" style="width:100%;height:100%;">
+          <rect x="5" y="15" width="50" height="22" rx="3" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <rect x="55" y="19" width="20" height="18" rx="2" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <rect x="56" y="21" width="10" height="8" rx="1" fill="rgba(200,151,42,0.2)"/>
+          <circle cx="18" cy="39" r="5" fill="none" stroke="#C8972A" stroke-width="2"/>
+          <circle cx="18" cy="39" r="2" fill="#C8972A"/>
+          <circle cx="55" cy="39" r="5" fill="none" stroke="#C8972A" stroke-width="2"/>
+          <circle cx="55" cy="39" r="2" fill="#C8972A"/>
+          <text x="12" y="30" fill="#C8972A" font-size="5" font-family="Oswald,sans-serif">K2700</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Service 7 -->
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M1 3h22v13H1z"/><path d="M12 19v2M8 21h8"/>
+        </svg>
+      </div>
+      <h3 class="service-name">خدمة H100</h3>
+      <div class="service-img">
+        <svg viewBox="0 0 80 50" fill="none" style="width:100%;height:100%;">
+          <rect x="5" y="15" width="45" height="22" rx="3" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <path d="M50 19 L70 19 L70 37 L50 37 Z" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          <rect x="51" y="21" width="12" height="8" rx="1" fill="rgba(200,151,42,0.2)"/>
+          <circle cx="18" cy="39" r="5" fill="none" stroke="#C8972A" stroke-width="2"/>
+          <circle cx="18" cy="39" r="2" fill="#C8972A"/>
+          <circle cx="55" cy="39" r="5" fill="none" stroke="#C8972A" stroke-width="2"/>
+          <circle cx="55" cy="39" r="2" fill="#C8972A"/>
+          <text x="12" y="30" fill="#C8972A" font-size="5" font-family="Oswald,sans-serif">H100</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Service 8 -->
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <h3 class="service-name">ضمان الجودة</h3>
+      <div class="service-img">
+        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+          <path d="M40 8 L62 18 L62 42 L40 52 L18 42 L18 18 Z" fill="rgba(200,151,42,0.06)" stroke="rgba(200,151,42,0.3)" stroke-width="1.5"/>
+          <path d="M30 30 L36 36 L50 22" stroke="#C8972A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="30" r="15" fill="none" stroke="rgba(200,151,42,0.2)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section-full gallery-bg" id="gallery">
+  <div class="section" style="padding-bottom: 0;">
+    <div class="section-header">
+      <p class="section-eyebrow">أعمالنا</p>
+      <h2 class="section-title">معرض الصور</h2>
+    </div>
+    <div class="gold-divider"></div>
+  </div>
+  <div style="max-width:1400px; margin:0 auto; padding: 0 40px 80px;">
+    <div class="gallery-grid">
+      <div class="gallery-item reveal" onclick="openLightbox('ورشة عثمان كيا - الصيانة الشاملة')">
+        <div class="gallery-item-inner">
+          <svg width="120" height="80" viewBox="0 0 120 80" fill="none">
+            <rect x="10" y="10" width="100" height="60" rx="4" fill="rgba(200,151,42,0.05)" stroke="rgba(200,151,42,0.15)" stroke-width="1"/>
+            <rect x="5" y="30" width="55" height="35" rx="3" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.3)" stroke-width="1.5"/>
+            <rect x="60" y="34" width="22" height="31" rx="2" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.3)" stroke-width="1.5"/>
+            <rect x="62" y="36" width="12" height="12" rx="1" fill="rgba(200,151,42,0.15)"/>
+            <circle cx="22" cy="67" r="6" fill="none" stroke="#C8972A" stroke-width="2"/>
+            <circle cx="22" cy="67" r="2.5" fill="#C8972A"/>
+            <circle cx="60" cy="67" r="6" fill="none" stroke="#C8972A" stroke-width="2"/>
+            <circle cx="60" cy="67" r="2.5" fill="#C8972A"/>
+            <!-- Mechanic figure -->
+            <circle cx="95" cy="25" r="8" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.3)" stroke-width="1"/>
+            <path d="M90 35 L90 55 L100 55 L100 35" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.3)" stroke-width="1"/>
+            <path d="M90 38 L82 45M100 38 L108 48" stroke="rgba(200,151,42,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Tools hanging -->
+            <line x1="85" y1="10" x2="85" y2="25" stroke="rgba(200,151,42,0.2)" stroke-width="1" stroke-dasharray="2,2"/>
+            <line x1="100" y1="10" x2="100" y2="20" stroke="rgba(200,151,42,0.2)" stroke-width="1" stroke-dasharray="2,2"/>
+          </svg>
+          <div class="gallery-overlay"><span class="gallery-label">ورشة الإصلاح الرئيسية</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('إصلاح المحركات')">
+        <div class="gallery-item-inner">
+          <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+            <circle cx="40" cy="30" r="20" fill="rgba(200,151,42,0.06)" stroke="rgba(200,151,42,0.3)" stroke-width="1.5"/>
+            <circle cx="40" cy="30" r="12" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.2)" stroke-width="1"/>
+            <circle cx="40" cy="30" r="5" fill="rgba(200,151,42,0.2)" stroke="#C8972A" stroke-width="1.5"/>
+            <path d="M40 10V16M40 44V50M20 30H26M54 30H60" stroke="#C8972A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M26 16L30 20M50 40L54 44M26 44L30 40M50 20L54 16" stroke="rgba(200,151,42,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div class="gallery-overlay"><span class="gallery-label">إصلاح المحركات</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('قطع غيار أصلية')">
+        <div class="gallery-item-inner">
+          <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+            <rect x="10" y="15" width="20" height="30" rx="2" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.3)" stroke-width="1"/>
+            <rect x="35" y="20" width="15" height="20" rx="2" fill="rgba(200,151,42,0.08)" stroke="rgba(200,151,42,0.3)" stroke-width="1"/>
+            <rect x="55" y="10" width="15" height="40" rx="2" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+            <line x1="10" y1="35" x2="30" y2="35" stroke="#C8972A" stroke-width="1" stroke-linecap="round"/>
+            <line x1="35" y1="30" x2="50" y2="30" stroke="#C8972A" stroke-width="1" stroke-linecap="round"/>
+            <circle cx="62" cy="30" r="6" fill="rgba(200,151,42,0.2)" stroke="#C8972A" stroke-width="1.5"/>
+          </svg>
+          <div class="gallery-overlay"><span class="gallery-label">قطع غيار أصلية</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('التشخيص الإلكتروني')">
+        <div class="gallery-item-inner">
+          <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+            <rect x="15" y="10" width="50" height="35" rx="3" fill="rgba(200,151,42,0.06)" stroke="rgba(200,151,42,0.3)" stroke-width="1"/>
+            <polyline points="20,35 30,20 40,30 50,15 60,25" stroke="#C8972A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="40" cy="30" r="2" fill="#C8972A"/>
+            <line x1="30" y1="45" x2="50" y2="45" stroke="rgba(200,151,42,0.4)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="38" y1="45" x2="42" y2="48" stroke="rgba(200,151,42,0.4)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="gallery-overlay"><span class="gallery-label">التشخيص الإلكتروني</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal" onclick="openLightbox('صيانة علبة السرعة')">
+        <div class="gallery-item-inner">
+          <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+            <rect x="10" y="20" width="60" height="25" rx="3" fill="rgba(200,151,42,0.06)" stroke="rgba(200,151,42,0.3)" stroke-width="1"/>
+            <circle cx="22" cy="32" r="7" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+            <circle cx="40" cy="32" r="7" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+            <circle cx="58" cy="32" r="7" fill="rgba(200,151,42,0.1)" stroke="rgba(200,151,42,0.4)" stroke-width="1.5"/>
+          </svg>
+          <div class="gallery-overlay"><span class="gallery-label">صيانة علبة السرعة</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('سيارة KIA K2700')">
+        <div class="gallery-item-inner">
+          <svg viewBox="0 0 80 50" fill="none" style="width:100px;height:65px;">
+            <rect x="5" y="12" width="50" height="22" rx="3" fill="rgba(200,151,42,0.1)" stroke="#C8972A" stroke-width="1.5"/>
+            <rect x="55" y="16" width="20" height="18" rx="2" fill="rgba(200,151,42,0.1)" stroke="#C8972A" stroke-width="1.5"/>
+            <rect x="56" y="18" width="10" height="10" rx="1" fill="rgba(200,151,42,0.25)"/>
+            <circle cx="18" cy="36" r="6" fill="none" stroke="#C8972A" stroke-width="2.5"/>
+            <circle cx="18" cy="36" r="2.5" fill="#C8972A"/>
+            <circle cx="55" cy="36" r="6" fill="none" stroke="#C8972A" stroke-width="2.5"/>
+            <circle cx="55" cy="36" r="2.5" fill="#C8972A"/>
+          </svg>
+          <div class="gallery-overlay"><span class="gallery-label">KIA K2700</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number" data-count="10">0</div>
+      <div class="stat-label">سنوات من الخبرة</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-number" data-count="500">0</div>
+      <div class="stat-label">عميل راضٍ</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-number" data-count="2">0</div>
+      <div class="stat-label">تخصص في الشاحنات</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-number" data-count="14">0</div>
+      <div class="stat-label">ساعة عمل يومياً</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="contact-grid">
+    <div>
+      <p class="section-eyebrow" style="margin-bottom:12px;">من نحن</p>
+      <h2 style="font-family:'Oswald',sans-serif; font-size:2.2rem; color:#fff; margin-bottom:24px; font-weight:700;">
+        متخصصون في <span style="color:#C8972A;">KIA & HYUNDAI</span>
+      </h2>
+      <p style="color:#888; line-height:1.9; margin-bottom:20px; font-size:0.95rem;">
+        ورشة عثمان كيا متخصصة في إصلاح وصيانة شاحنات KIA K2700 وHYUNDAI H100 منذ أكثر من 10 سنوات. نقدم خدمات احترافية تشمل إصلاح المحركات، علب السرعة، الكهرباء، والتشخيص الإلكتروني.
+      </p>
+      <p style="color:#888; line-height:1.9; font-size:0.95rem; margin-bottom:32px;">
+        نستخدم أحدث الأجهزة والمعدات مع قطع الغيار الأصلية لضمان أعلى جودة بأفضل الأسعار. فريقنا المتخصص يعمل 7 أيام في الأسبوع من الساعة 7 صباحاً حتى 9 مساءً.
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:rgba(200,151,42,0.06);border:1px solid rgba(200,151,42,0.2);border-radius:6px;padding:20px;text-align:center;">
+          <div style="color:#C8972A;font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;">7:00</div>
+          <div style="color:#888;font-size:0.8rem;">فتح الورشة</div>
+        </div>
+        <div style="background:rgba(200,151,42,0.06);border:1px solid rgba(200,151,42,0.2);border-radius:6px;padding:20px;text-align:center;">
+          <div style="color:#C8972A;font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;">21:00</div>
+          <div style="color:#888;font-size:0.8rem;">إغلاق الورشة</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--dark2);border:1px solid rgba(200,151,42,0.15);border-radius:8px;padding:40px;display:flex;flex-direction:column;gap:20px;">
+      <h3 style="font-family:'Oswald',sans-serif;font-size:1.4rem;color:#fff;font-weight:700;">لماذا تختارنا؟</h3>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;gap:14px;padding:14px;background:rgba(200,151,42,0.04);border:1px solid rgba(200,151,42,0.1);border-radius:6px;">
+          <div style="width:36px;height:36px;background:rgba(200,151,42,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C8972A;flex-shrink:0;">✓</div>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:0.9rem;">متخصصون 100%</div>
+            <div style="color:#888;font-size:0.78rem;">في KIA K2700 وHYUNDAI H100 فقط</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:14px;background:rgba(200,151,42,0.04);border:1px solid rgba(200,151,42,0.1);border-radius:6px;">
+          <div style="width:36px;height:36px;background:rgba(200,151,42,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C8972A;flex-shrink:0;">✓</div>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:0.9rem;">قطع غيار أصلية</div>
+            <div style="color:#888;font-size:0.78rem;">بأفضل الأسعار ومع ضمان</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:14px;background:rgba(200,151,42,0.04);border:1px solid rgba(200,151,42,0.1);border-radius:6px;">
+          <div style="width:36px;height:36px;background:rgba(200,151,42,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C8972A;flex-shrink:0;">✓</div>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:0.9rem;">تشخيص إلكتروني دقيق</div>
+            <div style="color:#888;font-size:0.78rem;">بأحدث الأجهزة المتخصصة</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:14px;background:rgba(200,151,42,0.04);border:1px solid rgba(200,151,42,0.1);border-radius:6px;">
+          <div style="width:36px;height:36px;background:rgba(200,151,42,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C8972A;flex-shrink:0;">✓</div>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:0.9rem;">خدمة 7 أيام في الأسبوع</div>
+            <div style="color:#888;font-size:0.78rem;">14 ساعة يومياً لخدمتك</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="section-header">
+    <p class="section-eyebrow">تواصل معنا</p>
+    <h2 class="section-title">اتصل بنا</h2>
+  </div>
+  <div class="gold-divider"></div>
+
+  <div class="contact-grid">
+    <div class="contact-info-card reveal">
+      <h3 class="contact-title">معلومات <span>التواصل</span></h3>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 4.4 7 12 8 12s8-7.6 8-12a8 8 0 0 0-8-8z"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">الموقع</div>
+          <div class="contact-item-value">بين منطقتي Cité 200 وعين البيضاء</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">الهاتف</div>
+          <div class="contact-item-value"><a href="tel:0553393001">0553393001</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon" style="background:rgba(37,209,102,0.1);border-color:rgba(37,209,102,0.3);color:#25D166;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">واتساب</div>
+          <div class="contact-item-value"><a href="https://wa.me/213553393001" target="_blank" style="color:#25D166;">0553393001</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">ساعات العمل</div>
+          <div class="contact-item-value">كل الأيام: 7:00 صباحاً – 9:00 مساءً</div>
+        </div>
+      </div>
+
+      <div class="contact-cta-buttons">
+        <a href="tel:0553393001" class="btn-primary" style="justify-content:center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          اتصل الآن
+        </a>
+        <a href="https://wa.me/213553393001" target="_blank" class="btn-whatsapp" style="justify-content:center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          راسلنا على واتساب
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <div class="map-container">
+        <div class="map-placeholder">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="rgba(200,151,42,0.4)" stroke-width="1.5">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <p style="color:#888;text-align:center;font-size:0.9rem;">بين Cité 200 وعين البيضاء<br>ولاية أم البواقي</p>
+          <a href="https://maps.app.goo.gl/r8jacVAkFkHwcyFS6" target="_blank" class="map-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            الموقع على خرائط جوجل
+          </a>
+        </div>
+      </div>
+      <div style="margin-top:20px;background:var(--dark2);border:1px solid rgba(200,151,42,0.15);border-radius:8px;padding:24px;">
+        <h4 style="color:#C8972A;font-family:'Oswald',sans-serif;font-size:1rem;margin-bottom:16px;letter-spacing:1px;">الاسم التجاري</h4>
+        <div style="color:#fff;font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:2px;margin-bottom:4px;">OTHMAN KIA</div>
+        <div style="color:#888;font-size:0.8rem;letter-spacing:2px;">TRUCK SERVICE & REPAIR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">OTHMAN KIA</div>
+      <div class="brand-sub" style="margin-top:4px;margin-bottom:16px;">Truck Service & Repair</div>
+      <p>متخصصون في إصلاح وصيانة شاحنات KIA K2700 وHYUNDAI H100. نقدم خدمات احترافية بقطع غيار أصلية وأحدث المعدات.</p>
+    </div>
+    <div>
+      <h4 class="footer-col-title">الخدمات</h4>
+      <ul class="footer-links">
+        <li><a href="#services">إصلاح المحركات</a></li>
+        <li><a href="#services">علب السرعة</a></li>
+        <li><a href="#services">كهرباء الشاحنات</a></li>
+        <li><a href="#services">التشخيص الإلكتروني</a></li>
+        <li><a href="#services">الصيانة الدورية</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">روابط سريعة</h4>
+      <ul class="footer-links">
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#gallery">معرض الصور</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">تواصل معنا</h4>
+      <ul class="footer-links">
+        <li><a href="tel:0553393001">📞 0553393001</a></li>
+        <li><a href="https://wa.me/213553393001" target="_blank">💬 واتساب</a></li>
+        <li><a href="https://maps.app.goo.gl/r8jacVAkFkHwcyFS6" target="_blank">📍 الموقع على الخريطة</a></li>
+        <li><a href="#">⏰ 7:00 – 21:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 OTHMAN KIA – Truck Service & Repair. جميع الحقوق محفوظة.</span>
+    <span style="color:rgba(200,151,42,0.6);">KIA K2700 | HYUNDAI H100</span>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="whatsapp-float">
+  <a href="https://wa.me/213553393001" target="_blank" class="whatsapp-pulse">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    واتساب
+  </a>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner">
+    <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+    <div class="lightbox-content" id="lightboxContent">
+      <div style="text-align:center;padding:40px;">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="rgba(200,151,42,0.3)" stroke-width="1">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+        </svg>
+        <p id="lightboxLabel" style="color:#888;margin-top:16px;font-size:0.9rem;"></p>
+        <p style="color:rgba(200,151,42,0.5);font-size:0.75rem;margin-top:8px;">أضف صورك الحقيقية هنا</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== NAVBAR SCROLL =====
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ===== MOBILE NAV =====
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // ===== SCROLL REVEAL =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ===== COUNT UP ANIMATION =====
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'));
+        let current = 0;
+        const increment = target / 60;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+            if (target > 10) el.textContent = target + '+';
+            else el.textContent = target;
+          } else {
+            el.textContent = Math.floor(current);
+          }
+        }, 25);
+        countObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+  // ===== LIGHTBOX =====
+  function openLightbox(label) {
+    document.getElementById('lightboxLabel').textContent = label;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(event) {
+    if (!event || event.target === document.getElementById('lightbox') || event.target.classList.contains('lightbox-close')) {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  // ===== SMOOTH SCROLL FOR NAV LINKS =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ===== PARALLAX EFFECT =====
+  const heroBg = document.querySelector('.hero-bg-pattern');
+  window.addEventListener('scroll', () => {
+    if (heroBg) {
+      heroBg.style.transform = `translateY(${window.scrollY * 0.2}px)`;
+    }
+  });
+</script>
+</body>
+</html>
